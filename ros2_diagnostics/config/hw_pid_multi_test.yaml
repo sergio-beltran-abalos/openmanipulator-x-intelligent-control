@@ -1,0 +1,13 @@
+/**:
+  ros__parameters:
+    kp_nm_per_rad: [0.5, 0.5, 0.5, 0.5]
+    ki_nm_per_rad_s: [0.0, 0.0, 0.0, 0.0]
+    kd_nm_per_rad_per_s: [0.02, 0.02, 0.02, 0.02]
+    max_current_ticks: [50, 50, 50, 50]
+    use_absolute_setpoint: true
+    setpoint_offset_rad: [0.0, 0.0, 0.0, 0.0]
+    setpoint_abs_deg: [0.0, 0.0, 0.0, 0.0]
+    max_error_rad: 0.35
+    duration_s: 10.0
+    rate_hz: 20.0
+    csv_path: hw_pid_multi_log.csv

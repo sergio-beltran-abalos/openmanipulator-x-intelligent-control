@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>openmanipulator_diagnostics</name>
+  <version>0.1.0</version>
+  <description>Recovered OpenMANIPULATOR-X hardware diagnostic and current-control nodes.</description>
+  <maintainer email="sergio.beltran@utec.edu.pe">Sergio Edmundo Beltran Abalos</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>dynamixel_sdk</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

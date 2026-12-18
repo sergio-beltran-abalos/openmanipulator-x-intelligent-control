@@ -42,7 +42,7 @@ Each joint's nonlinear dynamics were identified experimentally from current-inpu
 
 ## Control Strategies Benchmarked
 
-1. **GA-Optimized PI (Baseline):** Discrete controller optimized via Genetic Algorithm under an **ITAE** objective ($K_p = 92.7$, $K_i = 8.99$), yielding **0.0459 rad (2.6°) RMSE** in simulation.
+1. **GA-Optimized PI (Baseline):** Discrete controller optimized via Genetic Algorithm under an **ITAE and control-effort** objective ($K_p = 92.7$, $K_i = 8.99$), yielding **0.0459 rad (2.6°) RMSE** in simulation.
 2. **Mamdani Fuzzy:** 2 inputs ($e, \dot{e}$), 7 triangular membership functions per variable (49 rules), centroid defuzzification.
 3. **Fuzzy PID (Best Overall):** Mamdani core augmented with proportional and integral ($1/s$) output branches; eliminates steady-state error and handles manual disturbances robustly.
 4. **Imitation-Learning MLP + Integral:** 4 parallel MLPs (4 hidden layers) trained via supervised imitation of the expert Fuzzy PID; adding an external integral term cut approximation RMSE by **37.7% (J2)** and **49.3% (J3)**.
@@ -98,7 +98,18 @@ NARMA-L2 did not converge to the reference in the reported hardware evaluation. 
 
 ## Reproducibility
 
-The paper documents the experimental methodology, NARX architecture and training split, controller parameters, comparative metrics and observed limitations. The repository also provides Simulink screenshots and hardware demonstration videos. Full replication requires the original Simulink models, MATLAB scripts, NARX training records and hardware configuration.
+The paper documents the experimental methodology, NARX architecture and training split, controller parameters, comparative metrics and observed limitations. Recovered original source and experiment records are now available.
+
+- [MATLAB / Simulink source and reproduction instructions](matlab/README.md) — Joint 4 NARX plant, GA-PI optimization script, identification CSV, embedded model and verification script.
+- [ROS 2 diagnostics and original hardware logs](ros2_diagnostics/README.md) — C++ Dynamixel SDK diagnostics, PID test configurations, fuzzy-control reference settings and recorded sessions.
+
+**Verified reproduction:** MATLAB R2025b executed the recovered PI model with the published rounded gains, obtaining **0.04561 rad RMSE** across 6,079 aligned samples compared with the paper's 0.0459 rad. The result below is from that re-execution.
+
+<p align="center">
+  <img src="assets/ga_pi_reproduced_tracking.png" alt="Re-executed Joint 4 GA-PI simulation tracking" width="82%" />
+</p>
+
+The complete six-controller source, training records for all four joints, and original hardware workspace remain to be recovered.
 
 ## Full Technical Paper
 

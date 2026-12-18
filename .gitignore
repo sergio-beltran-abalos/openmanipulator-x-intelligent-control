@@ -3,3 +3,11 @@ Thumbs.db
 desktop.ini
 *.tmp
 ~$*
+
+# MATLAB / Simulink generated files
+*.asv
+*.slxc
+slprj/
+*.mex*
+__pycache__/
+*.pyc
