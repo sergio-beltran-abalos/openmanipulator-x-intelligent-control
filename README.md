@@ -4,7 +4,7 @@
 [![Robot](https://img.shields.io/badge/Hardware-OpenMANIPULATOR--X%20(Dynamixel%20X430)-1F2937?style=flat-square)](#experimental-hardware-validation)
 [![Loop Rate](https://img.shields.io/badge/Control%20Loop-100%20Hz%20(Ts%20%3D%200.01%20s)-2EA043?style=flat-square)](#narx-plant-identification)
 
-> Comparative design, simulation, and **physical hardware validation** of **six classical and intelligent current-control strategies** (GA-Optimized PI, Mamdani Fuzzy, Fuzzy PID, Imitation-Learning MLP, NARMA-L2, and ANFIS) on the 4-DOF **OpenMANIPULATOR-X** manipulator using experimental **NARX** plant identification.
+> Comparative design, simulation, and **physical hardware evaluation** of **six classical and intelligent current-based joint-control strategies** (GA-Optimized PI, Mamdani Fuzzy, Fuzzy PID, Imitation-Learning MLP, NARMA-L2, and ANFIS) on the 4-DOF **OpenMANIPULATOR-X** manipulator using experimental **NARX** plant identification.
 
 <p align="center">
   <img src="assets/hardware_setup.jpg" alt="OpenMANIPULATOR-X Experimental Setup" width="52%" />
@@ -17,7 +17,7 @@
 The OpenMANIPULATOR-X exhibits strong nonlinear dynamics from inter-joint coupling, gravity, friction, and load variations. Rather than relying on the actuators' internal position loop, we directly commanded **Dynamixel X430 motor current** ($\tau = K_\tau i$) at **100 Hz** ($T_s = 0.01\text{ s}$) across all four joints.
 
 ### My Contribution
-- Designed, simulated, and implemented the **GA-Optimized PI/PD baseline controller** (`ITAE` cost function, 100 Hz control loop), achieving **0.0459 rad (2.6°) RMSE** in simulation, and proposed **feedforward gravity compensation** $g(q)$ to eliminate steady-state gravitational droop.
+- Designed, simulated, and implemented the **GA-Optimized PI baseline controller** (`ITAE` cost function, 100 Hz control loop), achieving **0.0459 rad (2.6°) RMSE** in simulation, and proposed **feedforward gravity compensation** $g(q)$ to reduce steady-state error caused by gravity.
 - Participated in experimental NARX identification, Simulink benchmarking, physical hardware deployment, and IEEE-format paper authoring.
 
 ---
@@ -62,16 +62,20 @@ Each joint's nonlinear dynamics were identified experimentally from current-inpu
 
 ## Experimental Hardware Validation
 
-All six controllers were deployed on the physical **OpenMANIPULATOR-X** under simultaneous multi-joint step trajectories while keeping torque within the continuous rated limit ($\pm 0.82\text{ N}\cdot\text{m}$):
+The six controllers were evaluated on the physical **OpenMANIPULATOR-X** under simultaneous multi-joint step trajectories with commanded torque limited to the continuous rated range ($\pm 0.82\text{ N}\cdot\text{m}$):
 
 | Controller | RMSE [rad] | Steady-State Error $e_{ss}$ [rad] | Overshoot $M_p$ [%] | Settling Time $t_s$ (2%) [s] |
 | :--- | :---: | :---: | :---: | :---: |
-| **GA-Tuned PI/PID** | `0.15` | `0.10` | `2.7` | `5.7` |
+| **GA-Optimized PI** | `0.15` | `0.10` | `2.7` | `5.7` |
 | **Mamdani Fuzzy** | `0.39` | `0.14` | `3.6` | `7.3` |
 | **Fuzzy PID (Best)** | **`0.15`** | **`0.09`** | **`1.3`** | **`6.2`** |
 | **MLP + Integral** | `0.16` | `0.13` | `0.8` | `6.3` |
-| **NARMA-L2** | `0.82` | `1.37` | `6.0` | `5.0` |
+| **NARMA-L2** | `0.82` | `1.37` | `6.0` | N/A |
 | **ANFIS** | `0.20` | `0.14` | `1.1` | `7.2` |
+
+The GA-PI designation follows the discrete PI design in Section III-B of the technical paper (Kp = 92.7, Ki = 8.99). The original comparison figure labels it PID-GA.
+
+NARMA-L2 did not converge to the reference in the reported hardware evaluation. The original paper lists an apparent settling time of 5.0 s while explaining that this value is unrepresentative of convergence. The table uses N/A. The 0.0459 rad result is from simulation; the table above describes the hardware experiments.
 
 <p align="center">
   <img src="assets/ga_pi_hardware_tracking.png" alt="GA-PI Hardware Reference Tracking" width="48%" />
@@ -91,6 +95,10 @@ All six controllers were deployed on the physical **OpenMANIPULATOR-X** under si
 - [`04_anfis_controller.mp4`](videos/04_anfis_controller.mp4) — ANFIS neuro-fuzzy hardware tracking
 
 ---
+
+## Reproducibility
+
+The paper documents the experimental methodology, NARX architecture and training split, controller parameters, comparative metrics and observed limitations. The repository also provides Simulink screenshots and hardware demonstration videos. Full replication requires the original Simulink models, MATLAB scripts, NARX training records and hardware configuration.
 
 ## Full Technical Paper
 
